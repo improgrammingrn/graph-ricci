@@ -6,7 +6,8 @@ def read_csv(path, weighted=False):
     reads a CSV file containing graph edges; checks conditions.
 
     file must have source and target columns.
-    if graph is weighted, it must also have a weight column.
+    if graph is weighted, it must also have a weight column. (negative weights)
+    add weights being equal to 1 
     """
 
     data = pd.read_csv(path)
@@ -19,9 +20,6 @@ def read_csv(path, weighted=False):
             raise ValueError("A weighted graph must have a 'weight' column.")
 
         if data["weight"].isna().any():
-            raise ValueError("Edge weights cannot be empty.")
-
-        if (data["weight"] <= 0).any():
-            raise ValueError("Edge weights must be greater than zero.")
+            raise ValueError("Edge weights cannot be empty.") 
 
     return data
